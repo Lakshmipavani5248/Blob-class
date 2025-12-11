@@ -1,0 +1,43 @@
+Topic : Blob
+
+
+BLOB Insert Program:-
+
+import java.sql.*;
+import java.io.*;
+
+public class BlobInsert {
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3306/test";
+        String user = "root";
+        String pass = "root";
+
+        try {
+            
+            Connection con = DriverManager.getConnection(url, user, pass);
+
+            
+            String query = "INSERT INTO file_store(name, file_data) VALUES (?, ?)";
+            PreparedStatement ps = con.prepareStatement(query);
+
+            ps.setString(1, "my_image");  
+
+           
+            File file = new File("C:/images/sample.jpg");
+            FileInputStream fis = new FileInputStream(file);
+
+            ps.setBinaryStream(2, fis, (int) file.length());
+
+            ps.executeUpdate();
+            System.out.println("File inserted successfully!");
+
+            fis.close();
+            ps.close();
+            con.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
